@@ -1,0 +1,13 @@
+# No GPS now; where the rover last had a good fix (kept across restarts), for the photo
+# the app shows when asking where the rover is.
+rover_id: "dagger-1"
+sent_at_ms: 1797681600500
+state {
+  seq: 7
+  operating_state: OPERATING_STATE_READY
+  armed: true
+  last_fix {
+    latitude_deg: 30.7258635
+    longitude_deg: 76.8734686
+  }
+}

@@ -1,0 +1,13 @@
+# The rover is here on the satellite photo, facing this way (no GPS).
+rover_id: "dagger-1"
+sent_at_ms: 1797681600000
+command {
+  command_id: "9a1d2c3e-4f50-4617-8293-a4b5c6d7e8f9"
+  place_on_earth {
+    at {
+      latitude_deg: 30.7258635
+      longitude_deg: 76.8734686
+    }
+    heading_deg: 47.5
+  }
+}

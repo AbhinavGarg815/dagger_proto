@@ -167,6 +167,10 @@ enum Capability {
   CAPABILITY_GO_TO_PLACE = 18;   // drives to one place the operator picks (GoToPlace, JOB_GO_TO_PLACE): a place on
                                  // the Earth with GPS, or a spot on the map in use (a saved map, or the map of this
                                  // drive) through the space the rover has seen
+  CAPABILITY_PLACE_ON_EARTH = 19;// with no GPS (owner, 2026-12-19): the operator shows where the rover stands and
+                                 // which way it faces on the satellite photo (PlaceOnEarth), which ties the map of
+                                 // this drive to the Earth until good GPS ties it again, quietly; and Go to a place
+                                 // takes spots the rover has not seen yet, planned as it drives (no NOT_SEEN)
 }
 
 // ---------------------------------------------------------------------------
@@ -268,6 +272,10 @@ message RoverState {
   // rover was found on. Absent when home is a place on the Earth only (`home`). When that
   // map is placed, `home` carries the same spot as lat/lon too.
   HomeOnMap home_on_map = 18;
+
+  // CAPABILITY_PLACE_ON_EARTH: where the rover last had a good GPS fix, kept across restarts --
+  // where the app shows the satellite photo when asking for PlaceOnEarth. Absent when never.
+  Waypoint last_fix = 19;
 }
 
 message HomeOnMap {
@@ -623,6 +631,7 @@ message Command {
     SetHereOnMap set_here_on_map = 34;
     SetHome set_home = 35;
     GoToPlace go_to_place = 36;
+    PlaceOnEarth place_on_earth = 37;
   }
 }
 
@@ -637,12 +646,30 @@ message Command {
 // or the rover is not found on it, NOT_SEEN when the spot is where the rover has not been (grey on
 // the picture, or off it), WAYPOINT_BLOCKED (blocked_waypoint 1) when it is on an obstacle with no
 // clear spot within 1 m, NOT_READY when `at` and GPS is not good enough.
+// CAPABILITY_PLACE_ON_EARTH: never NOT_SEEN -- a spot the rover has not seen (grey, or off the
+// picture) is driven to as well, the way planned as the rover goes and sees more; with no GPS, `at`
+// is taken on the map in use when that map is placed (by GPS, or by PlaceOnEarth).
 message GoToPlace {
   Waypoint at = 1;
   bool on_map = 2;
   string map_name = 3;
   double map_x_m = 4;
   double map_y_m = 5;
+}
+
+// CAPABILITY_PLACE_ON_EARTH: "the rover is here, facing this way" -- the operator's arrow on the
+// satellite photo, when the rover does not know where it is on the Earth (no GPS good enough to
+// drive on, and the map of this drive not placed). Trusted as given: the map of this drive is tied
+// to the Earth from it (MapSummary.placed, corners), so the photo draws under it and Go to a place
+// takes places on the Earth. Good GPS later ties it again, quietly. Moves nothing. Rejected
+// NOT_IN_THIS_STATE while a job drives, NOT_ON_MAP when the map in use is not the map of this
+// drive or the rover is not found on it, NOT_READY when GPS is good enough to drive on (GPS
+// decides then).
+message PlaceOnEarth {
+  // Where the rover stands.
+  Waypoint at = 1;
+  // Which way it faces: degrees clockwise from north, 0-360.
+  float heading_deg = 2;
 }
 
 // Bring the rover to a stop and hold. Never a substitute for the RC sticks,
