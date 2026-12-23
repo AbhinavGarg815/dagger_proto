@@ -1,0 +1,13 @@
+# Drive to a spot on the map of this drive's picture and face 270 deg from the picture's up there.
+rover_id: "dagger-1"
+sent_at_ms: 1797900000100
+command {
+  command_id: "8e4f2031-4b5c-4d6e-8f70-8192a3b4c5d6"
+  go_to_place {
+    on_map: true
+    map_name: "~drive"
+    map_x_m: 31.5
+    map_y_m: 44.25
+    heading_deg: 270.0
+  }
+}

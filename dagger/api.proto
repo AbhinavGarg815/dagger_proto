@@ -171,6 +171,9 @@ enum Capability {
                                  // which way it faces on the satellite photo (PlaceOnEarth), which ties the map of
                                  // this drive to the Earth until good GPS ties it again, quietly; and Go to a place
                                  // takes spots the rover has not seen yet, planned as it drives (no NOT_SEEN)
+  CAPABILITY_POINT_HEADING = 20; // a point can carry the way the rover faces there (Waypoint.heading_deg,
+                                 // GoToPlace.heading_deg; owner, 2026-12-23): arrived, it turns on the spot to
+                                 // face it -- mid-route it stops, turns, then goes on to the next point
 }
 
 // ---------------------------------------------------------------------------
@@ -655,6 +658,9 @@ message GoToPlace {
   string map_name = 3;
   double map_x_m = 4;
   double map_y_m = 5;
+  // CAPABILITY_POINT_HEADING: the way the rover faces once there, as Waypoint.heading_deg (with
+  // `on_map`, from the picture's up). Absent: no turn.
+  optional float heading_deg = 6;
 }
 
 // CAPABILITY_PLACE_ON_EARTH: "the rover is here, facing this way" -- the operator's arrow on the
@@ -920,6 +926,10 @@ message Waypoint {
   // 0 and mean nothing.
   double map_x_m = 3;
   double map_y_m = 4;
+  // CAPABILITY_POINT_HEADING: the way the rover faces when it reaches this point -- degrees clockwise
+  // from north (on a map that is not placed: from the picture's up), 0-360. Absent: no turn there
+  // (recorded routes, missions from QGC, the way home, points from before).
+  optional float heading_deg = 5;
 }
 
 message RouteProgress {

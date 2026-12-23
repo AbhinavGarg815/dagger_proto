@@ -1,0 +1,13 @@
+# A mission planned with the way the rover faces at each point (CAPABILITY_POINT_HEADING). Heading 0
+# (north) must arrive as PRESENT and 0, not as absent: the second point faces north.
+rover_id: "dagger-1"
+sent_at_ms: 1797900000000
+command {
+  command_id: "7d3e1f20-3a4b-4c5d-9e6f-708192a3b4c5"
+  save_route {
+    name: "Gate run facing"
+    waypoints { latitude_deg: 26.7480709  longitude_deg: 75.8553030  heading_deg: 90.0 }
+    waypoints { latitude_deg: 26.7482500  longitude_deg: 75.8553030  heading_deg: 0.0 }
+    waypoints { latitude_deg: 26.7482500  longitude_deg: 75.8555000  heading_deg: 182.5 }
+  }
+}
