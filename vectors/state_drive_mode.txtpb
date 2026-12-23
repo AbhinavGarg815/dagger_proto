@@ -1,0 +1,9 @@
+# Driving a job by itself: the status strip says AUTO beside the state word.
+rover_id: "dagger-1"
+sent_at_ms: 1797990000000
+state {
+  seq: 12
+  operating_state: OPERATING_STATE_RUNNING_ROUTE
+  armed: true
+  drive_mode: DRIVE_MODE_AUTO
+}

@@ -279,6 +279,22 @@ message RoverState {
   // CAPABILITY_PLACE_ON_EARTH: where the rover last had a good GPS fix, kept across restarts --
   // where the app shows the satellite photo when asking for PlaceOnEarth. Absent when never.
   Waypoint last_fix = 19;
+
+  // Who drives the rover now, as the operator reads it in the status strip (owner, 2026-12-23: the
+  // autopilot's mode in words an operator understands). The rover groups the autopilot's modes.
+  // UNSPECIFIED: not known (autopilot not heard, starting up): nothing is shown.
+  DriveMode drive_mode = 20;
+}
+
+enum DriveMode {
+  DRIVE_MODE_UNSPECIFIED = 0;
+  // Driven by hand: the sticks (ArduPilot MANUAL, ACRO, STEERING).
+  DRIVE_MODE_MANUAL = 1;
+  // Drives itself: a job from the app, or the autopilot's own mission or return (GUIDED, AUTO, RTL,
+  // SMART_RTL, FOLLOW, DOCK, CIRCLE).
+  DRIVE_MODE_AUTO = 2;
+  // Held still (HOLD, LOITER).
+  DRIVE_MODE_HOLD = 3;
 }
 
 message HomeOnMap {
